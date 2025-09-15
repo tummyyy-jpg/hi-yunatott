@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sept. 15, 2025</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffeef2;
+      color: #333;
+      padding: 20px;
+    }
+    .hidden {
+      display: none;
+    }
+    .box {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px auto;
+      width: 60%;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+    img {
+      max-width: 250px;
+      margin-top: 15px;
+    }
+    button {
+      background: #ff4d6d;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+    }
+    button:hover {
+      background: #e63950;
+    }
+    #noBtn {
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Step 1: Enter details -->
+  <div id="step1" class="box">
+    <h2>gandaaa</h2>
+    <p>Please enter your details:</p>
+    <input type="text" id="name" placeholder="First Name"><br><br>
+    <input type="number" id="age" placeholder="Age"><br><br>
+    <button onclick="nextStep()">Submit</button>
+  </div>
+
+  <!-- Step 2: Questions -->
+  <div id="step2" class="box hidden">
+    <h2 id="greeting"></h2>
+    <p>sagutan mo lang</p>
+    <label>kumusta ka naman be</label><br>
+    <input type="text" id="kumusta"><br><br>
+    
+    <label>mood?</label><br>
+    <input type="text" id="mood"><br><br>
+    
+    <label>pogi ba ako</label><br>
+    <input type="text" id="extra"><br><br>
+    
+    <button onclick="stepHanda()">Next ➡️</button>
+  </div>
+
+  <!-- Step 3A: Handa ka na ba? -->
+  <div id="handa" class="box hidden">
+    <h2>handa na ikaw? </h2>
+    <button onclick="stepTotoo()">siguro? ➡️</button>
+  </div>
+
+  <!-- Step 3B: Totoo? -->
+  <div id="totoo" class="box hidden">
+    <h2>Totoo? </h2>
+    <button onclick="stepSure()">oo naman ➡️</button>
+  </div>
+
+  <!-- Step 3C: Sure na? -->
+  <div id="sure" class="box hidden">
+    <h2>Sure na? </h2>
+    <button onclick="finalStep()">sureeeeeeeeeeeee ➡️</button>
+  </div>
+
+  <!-- Step 4: Proposal -->
+  <div id="step3" class="box hidden" style="position: relative; height: 700px;">
+    <h2>mahalagang question na tanong</h2>
+    <!-- Replace "yourphoto.jpg" with your image file -->
+    <img src="tamahome.png.png" alt="tamahome" width="10000" height="auto">
+    <p><b>pwedeng manligawwwww?</b></p>
+    <button onclick="yesAnswer()">oo naman</button>
+    <button id="noBtn" onmouseover="moveNo()" onclick="noAnswer()">bawal</button>
+    <p id="answerMsg"></p>
+  </div>
+
+  <script>
+    function nextStep() {
+      let name = document.getElementById("name").value;
+      let age = document.getElementById("age").value;
+      if(name && age){
+        document.getElementById("greeting").innerText = "hellooooo " + name + " gandits";
+        document.getElementById("step1").classList.add("hidden");
+        document.getElementById("step2").classList.remove("hidden");
+      } else {
+        alert("Please enter both name and age!");
+      }
+    }
+
+    function stepHanda() {
+      document.getElementById("step2").classList.add("hidden");
+      document.getElementById("handa").classList.remove("hidden");
+    }
+
+    function stepTotoo() {
+      document.getElementById("handa").classList.add("hidden");
+      document.getElementById("totoo").classList.remove("hidden");
+    }
+
+    function stepSure() {
+      document.getElementById("totoo").classList.add("hidden");
+      document.getElementById("sure").classList.remove("hidden");
+    }
+
+    function finalStep() {
+      document.getElementById("sure").classList.add("hidden");
+      document.getElementById("step3").classList.remove("hidden");
+    }
+
+    function yesAnswer() {
+      document.getElementById("answerMsg").innerText = "Thank you be, kung kailan mo man 'to mabubuksan is okay lang kasi ang busy busy busy ng baby chef ko, nakalagay naman yung date sa tab kung kailan ko na-send XD. Actually, matagal ko na talaga 'to pinagplaplanuhan e, hindi tayo naging okay nung past few days and im sorry for that. Hindi ko naman intensyon na saktan ikaw noon, in-express ko lang saloobin ko kasi you know tao lang din naman ako. Alam ko naman na valid 'yon kasi nga wala pa naman tayong label and im acting na meron, kaya im here starting to pursue you. I maybe not that perfect, don't expect masiyado sa'kin. If sakali mang sa future is wala kang balak akong sagutin (incase lang ha) then don't hesitate to say it, I accept rejection. Im here para pakita sayo na I really like you. Ngayon ko lang din 'to ginawa, sa'yo lang legit HHAHAHAHAHAHAHA, kaya ang weird pa and ang boring but at least I triedd!!! first ever girl na co-court ko through online is uuuuu. Naiisip ko nga rin financial status ko sa future e kung sakali man sagutin mo ako, gusto ko kasi ready eh. Kaya nagsa-save ako kahit papaano. Sorry for the wait, ayaw ko naman mapunta sa wala 'to and I really want you to be my gf, I'll always be here sa ups and downs mo even hindi mo ako nakakausap. Sobrang na-attached na ako sa'yo and sana ma-grow pa tayo kahit sa online lang tayo pasamantala. I really like you yuna : )";
+    }
+
+    function noAnswer() {
+      document.getElementById("answerMsg").innerText = "oo dapat hahaha";
+    }
+
+    function moveNo() {
+      let noBtn = document.getElementById("noBtn");
+      let box = document.getElementById("step3");
+      let boxWidth = box.offsetWidth - 1000;
+      let boxHeight = box.offsetHeight - 60;
+      let randX = Math.floor(Math.random() * boxWidth);
+      let randY = Math.floor(Math.random() * boxHeight);
+      noBtn.style.left = randX + "px";
+      noBtn.style.top = randY + "px";
+    }
+  </script>
+
+</body>
+</html>
